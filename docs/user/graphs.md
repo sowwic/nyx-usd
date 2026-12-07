@@ -23,7 +23,7 @@ them.
 Every node has a `flow` input and output like other Nyx nodes, a `timeout` (seconds to
 wait for the answer, 30 by default, 0 or less waits forever) and a `response` output.
 
-1. Put a **USD Client** node, or a Launch Process node, or nothing if you start the client
+1. Put a **Launch USD Process** node, or a Launch Process node, or nothing if you start the client
    yourself, see [Starting a client](starting-a-client.md).
 2. Put a **Remote Client** node inside it.
 3. Put the USD nodes inside the Remote Client, chain their `flow`, and wire the
@@ -39,7 +39,7 @@ USD itself.
 ## Example: build a scene
 
 ```text
-USD Client
+Launch USD Process
 └── Remote Client
     ├── Create Stage       path = /tmp/scene.usda
     ├── Add Prim           prim_path = /World             type_name = Xform
@@ -77,7 +77,7 @@ Add a **Get Bounding Box** node on `/World/cube` and its `response` is
 ## Example: look into a file
 
 ```text
-USD Client
+Launch USD Process
 └── Remote Client
     ├── Open Stage         path = /path/to/file.usd
     ├── Get Stage Info                      -> response: a dictionary

@@ -17,11 +17,11 @@ a Remote Client node.
 1. In the interpreter with USD, install `nyx-bridge` and this package (`nyx_usd`).
 2. Add the `plugins` folder to `NYX_PLUGIN_PATH` and start Nyx. The nodes are in the
    *USD* section of the palette.
-3. Put a **USD Client** node in the graph, set its `python` input (or `NYX_USD_PYTHON`),
+3. Put a **Launch USD Process** node in the graph, set its `python` input (or `NYX_USD_PYTHON`),
    a **Remote Client** inside it, and the USD nodes inside that:
 
    ```text
-   USD Client
+   Launch USD Process
    └── Remote Client
        └── Create Stage ─▶ Add Prim ─▶ Create Cube ─▶ Set Transform ─▶ Save Stage
    ```

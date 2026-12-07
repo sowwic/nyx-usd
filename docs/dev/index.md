@@ -30,7 +30,7 @@ The tests of the operations need `pxr`, which `usd-core` (a dev dependency) prov
 
 | Page | What you learn |
 | --- | --- |
-| [Architecture](architecture.md) | The two halves, stage handles, how a node runs an operation, the USD Client node. |
+| [Architecture](architecture.md) | The two halves, stage handles, how a node runs an operation, the Launch USD Process node. |
 | [Adding an operation](adding-operations.md) | The steps and rules for a new function and node. |
 | [Testing](testing.md) | The test layout, the checks that need Nyx, and trying a graph by hand. |
 | [Releasing](releasing.md) | Versions, the changelog and `make release`. |

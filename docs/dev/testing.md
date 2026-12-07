@@ -78,7 +78,7 @@ The first line should print `[]` (no mismatch) and the second `{'close_all'}`. A
 1. **Create every node** with `create_node(stage, f"usd:{spec.name}")` from `stage_helpers`
    of the Nyx tests. It fails if a spec is invalid.
 2. **Run a graph.** Start the bridge server of the app session
-   (`app.session.start_bridge_server()`), build `USD Client` (with `python` and
+   (`app.session.start_bridge_server()`), build `Launch USD Process` (with `python` and
    `env` set to an interpreter with USD and `PYTHONPATH` for `nyx_usd` and `nyx_bridge`)
    with a Remote Client inside, chain a few nodes, and run the stage with
    `stage.crawler.start()`. Read the `response` of the nodes you want to check.

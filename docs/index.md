@@ -11,7 +11,7 @@ Nyx itself never imports `pxr`. The USD code runs in **another interpreter** tha
 the result back, so the same graph runs with any of those.
 
 ```text
-USD Client                                  <- starts the interpreter with USD
+Launch USD Process                                  <- starts the interpreter with USD
 └── Remote Client
     └── Create Stage ─▶ Add Prim ─▶ Create Cube ─▶ Set Transform ─▶ Save Stage
 ```

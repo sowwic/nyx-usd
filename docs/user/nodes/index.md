@@ -12,7 +12,7 @@ node, see [Using the nodes](../graphs.md).
 | [Composition](composition.md) | References, payloads, inherits, sublayers, variants, export and flatten. | `composition`, `layers`, `variants`, `export` |
 | [Transforms, geometry, shading](geometry.md) | Transforms, bounds, visibility, shapes, meshes, materials. | `transform`, `geometry`, `shading` |
 
-The **USD Client** node is described in [Starting a client](../starting-a-client.md).
+The **Launch USD Process** node is described in [Starting a client](../starting-a-client.md).
 
 ## Finding nodes
 

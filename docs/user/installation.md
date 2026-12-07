@@ -61,9 +61,15 @@ shell Nyx starts from, or in the `env` input of the node that starts the client,
 These applications ship `pxr`, so their interpreter only needs `nyx_usd` importable (and
 the client of that application, see [Starting a client](starting-a-client.md#maya-and-blender)).
 
+For Maya, [nyx-bridge-maya](https://github.com/sowwic/nyx-bridge-maya) can install
+`nyx_usd` together with its module: `make install DIST_EXTRAS=usd`, or
+`pip install "nyx-bridge-maya[usd]"`.
+
 !!! note
-    In Maya, `pxr` can be imported once the **mayaUsdPlugin** is loaded:
-    `cmds.loadPlugin("mayaUsdPlugin")`. Do this before running the nodes.
+    In a headless Maya (`mayapy`) set the environment variable `MULTI_USD_VERSION` to
+    one of the USD builds installed with Maya, such as `0.25.5`, or `import pxr` fails.
+    Details in the
+    [nyx-bridge-maya documentation](https://sowwic.github.io/nyx-bridge-maya/user/standalone/#using-usd-in-a-headless-maya).
 
 ## Troubleshooting
 
@@ -71,9 +77,9 @@ the client of that application, see [Starting a client](starting-a-client.md#may
 | --- | --- |
 | The nodes are not in the palette | Nyx was started without `NYX_PLUGIN_PATH`, or it points at the repository root instead of `plugins`. The log lists the plugins it loads. |
 | `No module named 'nyx_usd'` on a USD node | `nyx_usd` is not importable in the client's interpreter, see step 2. |
-| `No module named 'pxr'` on a USD node | That interpreter has no USD, or its `PYTHONPATH` / `PATH` for the USD build is missing. |
+| `No module named 'pxr'` on a USD node | That interpreter has no USD, or its `PYTHONPATH` / `PATH` for the USD build is missing. In `mayapy`, `MULTI_USD_VERSION` is not set. |
 | `No module named 'nyx_bridge'` when the client starts | Install `sowwic-nyx-bridge` in that interpreter. |
 | The Nyx process crashes on `import pxr` | `pxr` was imported into Nyx's Python. Only the client's interpreter should have it. |
-| `no interpreter, set python or $NYX_USD_PYTHON` | The USD Client node has no interpreter, see [Starting a client](starting-a-client.md). |
+| `no interpreter, set python or $NYX_USD_PYTHON` | The Launch USD Process node has no interpreter, see [Starting a client](starting-a-client.md). |
 | A USD node fails right away, saying it is not inside a Remote Client | Put the node inside a Remote Client node. |
 | A Remote Client waits and times out | No client connected. Is the bridge server running in Nyx, and the client started? |
