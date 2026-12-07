@@ -1,6 +1,10 @@
 nyx-usd
 =======
 
+v1.0.1
+------
+* (#5) Rename UsdClient -> Launch USD process
+
 v1.0.0
 ------
 * (#1) Add USD nodes for Nyx that run in an interpreter with ``pxr`` through the bridge, so Nyx never imports USD
