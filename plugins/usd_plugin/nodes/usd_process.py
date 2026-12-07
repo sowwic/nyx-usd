@@ -21,7 +21,7 @@ PYTHON_VARIABLE = "NYX_USD_PYTHON"
 """Environment variable naming the interpreter, used when the input is empty."""
 
 
-class UsdClientNode(LaunchProcessNode):
+class UsdProcessNode(LaunchProcessNode):
     """Launch Process node starting a client in an interpreter that has USD.
 
     Builds the command itself: it runs the generic client of `nyx_bridge` in the
@@ -30,24 +30,25 @@ class UsdClientNode(LaunchProcessNode):
     Remote Client node inside of this one.
     """
 
-    DEFAULT_NAME = "usd_client"
+    DEFAULT_NAME = "usd_process"
 
     @classmethod
     def get_type_id(cls) -> str:
         """str: node type id."""
-        return "usd:client"
+        return "usd:launch_process"
 
     @classmethod
     def get_type_display_name(cls) -> str:
         """str: name shown in the UI."""
-        return "USD Client"
+        return "Launch USD Process"
 
     @classmethod
     def get_description(cls) -> str:
         """str: what the node type does, shown in the palette."""
         return (
-            "Starts a Python interpreter that has USD as a client of the bridge, "
-            "waits for it and stops it when the nodes inside are done."
+            "Starts a Python interpreter that has USD and connects it to the bridge, "
+            "and stops it when the nodes inside are done. Put a Remote Client node "
+            "inside, and the USD nodes inside that."
         )
 
     @classmethod

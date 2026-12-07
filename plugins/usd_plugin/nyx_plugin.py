@@ -11,7 +11,7 @@ from nyx.api.v1 import NyxPlugin, NyxPluginManager
 
 from .resources import resources_rc  # noqa: F401
 from .nodes.operations import OPERATIONS
-from .nodes.usd_client import UsdClientNode
+from .nodes.usd_process import UsdProcessNode
 from .nodes.usd_node import create_node_class
 
 
@@ -37,6 +37,6 @@ class NyxUsd(NyxPlugin):
             typing.Self: initialized plugin.
         """
         plugin = cls()
-        plugin.contents.nodes.append(UsdClientNode)
+        plugin.contents.nodes.append(UsdProcessNode)
         plugin.contents.nodes.extend(create_node_class(spec) for spec in OPERATIONS)
         return plugin

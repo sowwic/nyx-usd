@@ -4,14 +4,14 @@ The USD nodes need a **client**: a running interpreter with USD that is connecte
 Pick one of the ways below. In every case the nodes go inside a **Remote Client** node,
 which waits for the client and hands it to the nodes inside of it.
 
-## The USD Client node
+## The Launch USD Process node
 
-The simplest way. **USD Client** (`usd:client`) starts the interpreter for you, waits
+The simplest way. **Launch USD Process** (`usd:launch_process`) starts the interpreter for you, waits
 until it has connected, runs the nodes inside of it, and stops the process when they are
 done. It is a Launch Process node that builds the command itself.
 
 ```text
-USD Client      python = /path/to/usd/python
+Launch USD Process      python = /path/to/usd/python
 └── Remote Client
     └── Create Stage ─▶ ... ─▶ Save Stage
 ```
@@ -52,7 +52,7 @@ export NYX_USD_PYTHON=/path/to/usd/python
 ```
 
 Leave `client_name` and `client_kind` empty on the Remote Client inside of it: inside a
-USD Client node it uses the process that node started.
+Launch USD Process node it uses the process that node started.
 
 ## A Launch Process node
 
@@ -105,13 +105,13 @@ operations run on its main thread, like the other code Nyx sends.
 
 | Remote Client is... | It uses |
 | --- | --- |
-| Inside a USD Client or Launch Process node, `client_name` and `client_kind` empty | The process that node started. |
+| Inside a Launch USD Process or Launch Process node, `client_name` and `client_kind` empty | The process that node started. |
 | Anywhere, with `client_name` set | The client of that name. |
 | Anywhere, with `client_kind` set | The one connected client of that kind. If several match it fails instead of choosing, so code never goes to the wrong application: give a name. |
 
 ## How long things live
 
 The stages a client has opened stay open until a **Close Stage** node closes them, or
-until the client ends. A client started by a USD Client or Launch Process node ends when
+until the client ends. A client started by a Launch USD Process or Launch Process node ends when
 the nodes inside of it are done. A client you started by hand keeps its stages while it
 runs, so close what you no longer need.
